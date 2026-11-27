@@ -4,6 +4,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Trophy } from "lucide-react";
 import { usePerformance } from "@/context/PerformanceContext";
+import SplitFlapText from "./SplitFlapText";
+import TechText from "./TechText";
 
 interface ProjectItem {
   title: string;
@@ -103,7 +105,7 @@ export default function Projects() {
   const isLowEnd = tier === "low";
   const [activeTab, setActiveTab] = useState<"featured" | "systems">("featured");
   const [hoveredTab, setHoveredTab] = useState<"featured" | "systems" | null>(null);
-  const [isDetailedMode, setIsDetailedMode] = useState<boolean>(false);
+  const [expandedTitle, setExpandedTitle] = useState<string | null>(null);
 
   const currentProjects = activeTab === "featured" ? PROJECTS : ORIGINAL_PROJECTS;
 
@@ -118,16 +120,62 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-12"
+          className="mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6"
         >
-          <div className="w-20 h-1 bg-gradient-to-r from-emerald-400 to-blue-500 mb-8 rounded-full" />
-          <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-            Selected Works
-          </h3>
-          <p className="text-white/50 text-lg mt-4 max-w-2xl">
-            A curated selection of award-winning applications, intelligent systems, and interactive web experiences.
-          </p>
+          <div className="w-full lg:max-w-2xl">
+            <div className="w-20 h-1 bg-gradient-to-r from-emerald-400 to-blue-500 mb-8 rounded-full" />
+            <div className="hidden sm:block">
+              <TechText
+                text="Selected Works"
+                fontWeight={700}
+                fontSize={68}
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={15}
+                color="#ffffff"
+                accentColor="#ffffff"
+                letterSpacing={-0.03}
+                reach={200}
+                strokeWidth={1.5}
+                speed={1}
+                lineStyle="dashed"
+                selection
+                labels
+                draggable
+                sweep
+                align="left"
+              />
+            </div>
+            <h3 className="sm:hidden text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Selected Works
+            </h3>
+            <p className="text-white/50 text-lg mt-4 max-w-2xl">
+              A curated selection of award-winning applications, intelligent systems, and interactive web experiences.
+            </p>
+          </div>
+
+
+
+          <div className="self-start lg:self-end overflow-hidden max-w-full">
+            <SplitFlapText
+              words={["FEATURED APPS", "LIVE PLATFORMS", "AI SYSTEMS", "INNOVATION", "CORE WORK"]}
+              flipDuration={0.12}
+              stagger={0.05}
+              cycleDelay={2600}
+              charset="alphanumeric"
+              flipsPerChar={8}
+              tileColor="#111827"
+              textColor="#f8fafc"
+              tileRadius={6}
+              gap={4}
+              fontSize={22}
+              loop
+              padTo={14}
+            />
+          </div>
         </motion.div>
+
 
         {/* Custom Tab Switcher */}
         <div className="flex justify-center mb-12 sm:mb-16 px-2">
@@ -136,7 +184,10 @@ export default function Projects() {
             onMouseLeave={() => setHoveredTab(null)}
           >
             <button
-              onClick={() => setActiveTab("featured")}
+              onClick={() => {
+                setActiveTab("featured");
+                setExpandedTitle(null);
+              }}
               onMouseEnter={() => setHoveredTab("featured")}
               className={`relative px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide cursor-pointer transition-colors duration-300 whitespace-nowrap ${activeTab === "featured" ? "text-white" : "text-white/60 hover:text-white"
                 }`}
@@ -168,7 +219,10 @@ export default function Projects() {
               <span className={isLowEnd ? '' : 'mix-blend-screen'}>Web Apps & Platforms</span>
             </button>
             <button
-              onClick={() => setActiveTab("systems")}
+              onClick={() => {
+                setActiveTab("systems");
+                setExpandedTitle(null);
+              }}
               onMouseEnter={() => setHoveredTab("systems")}
               className={`relative px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide cursor-pointer transition-colors duration-300 whitespace-nowrap ${activeTab === "systems" ? "text-white" : "text-white/60 hover:text-white"
                 }`}
@@ -212,24 +266,25 @@ export default function Projects() {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5, ease: "easeInOut" }}
               layout
-              className={`grid gap-6 sm:gap-8 w-full transition-all duration-500 ease-out ${isDetailedMode ? "grid-cols-1 max-w-4xl mx-auto" : "grid-cols-1 md:grid-cols-2"
-                }`}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 w-full transition-all duration-500 ease-out"
             >
               {currentProjects.map((project) => {
+                const isExpanded = expandedTitle === project.title;
+                const toggleExpanded = () => setExpandedTitle(isExpanded ? null : project.title);
                 return (
                   <motion.div
                     layout
                     key={project.title}
-                    whileHover={(isLowEnd || isDetailedMode) ? {} : { y: -8 }}
+                    whileHover={(isLowEnd || isExpanded) ? {} : { y: -8 }}
                     transition={{ duration: 0.5, ease: "easeInOut" }}
-                    onClick={() => setIsDetailedMode(!isDetailedMode)}
-                    className={`group relative overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] bg-[#141414] border border-white/5 flex flex-col cursor-pointer hover:bg-[#1a1a1a] hover:border-white/10 transition-all duration-500 ${isDetailedMode ? "md:flex-row ring-1 ring-emerald-500/20 shadow-2xl shadow-emerald-950/20" : ""
+                    onClick={toggleExpanded}
+                    className={`group relative overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] bg-[#141414] border border-white/5 flex flex-col cursor-pointer hover:bg-[#1a1a1a] hover:border-white/10 transition-all duration-500 ${isExpanded ? "md:col-span-2 md:flex-row ring-1 ring-emerald-500/20 shadow-2xl shadow-emerald-950/20" : ""
                       }`}
                   >
                     {/* Image Section */}
                     <motion.div
                       layout
-                      className={`relative overflow-hidden bg-black aspect-video shrink-0 transition-all duration-500 ${isDetailedMode
+                      className={`relative overflow-hidden bg-black aspect-video shrink-0 transition-all duration-500 ${isExpanded
                           ? "w-full md:w-1/2 md:aspect-auto md:min-h-[350px] rounded-t-[1.5rem] sm:rounded-t-[2rem] md:rounded-l-[2rem] md:rounded-tr-none"
                           : "w-full rounded-t-[1.5rem] sm:rounded-t-[2rem]"
                         }`}
@@ -241,8 +296,8 @@ export default function Projects() {
                       {/* Hover Overlay */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-6">
                         <div className="flex items-center gap-2 text-white font-medium bg-emerald-500/90 backdrop-blur-sm px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full self-start shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 text-xs sm:text-sm">
-                          <span>{isDetailedMode ? "Hide Details" : "View Details"}</span>
-                          <ArrowUpRight className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 ${isDetailedMode ? "rotate-45" : ""}`} />
+                          <span>{isExpanded ? "Hide Details" : "View Details"}</span>
+                          <ArrowUpRight className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 ${isExpanded ? "rotate-45" : ""}`} />
                         </div>
                       </div>
                     </motion.div>
@@ -250,7 +305,7 @@ export default function Projects() {
                     {/* Content Section */}
                     <motion.div
                       layout
-                      className={`flex flex-col justify-between p-5 sm:p-6 md:p-8 flex-grow w-full ${isDetailedMode ? "md:w-1/2" : ""
+                      className={`flex flex-col justify-between p-5 sm:p-6 md:p-8 flex-grow w-full ${isExpanded ? "md:w-1/2" : ""
                         }`}
                     >
                       <div>
@@ -275,7 +330,7 @@ export default function Projects() {
 
                         {/* Description / Details */}
                         <p className="text-white/70 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 font-light">
-                          {isDetailedMode ? (project.details || project.description) : project.description}
+                          {isExpanded ? (project.details || project.description) : project.description}
                         </p>
 
                         {/* Technology Badges */}
@@ -296,12 +351,12 @@ export default function Projects() {
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
-                            setIsDetailedMode(!isDetailedMode);
+                            toggleExpanded();
                           }}
                           className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-2.5 bg-white/5 hover:bg-white/10 text-white font-medium text-xs sm:text-sm rounded-xl border border-white/10 transition duration-300 cursor-pointer"
                         >
-                          <span>{isDetailedMode ? "Hide Details" : "View Details"}</span>
-                          <ArrowUpRight className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 ${isDetailedMode ? "rotate-45" : ""}`} />
+                          <span>{isExpanded ? "Hide Details" : "View Details"}</span>
+                          <ArrowUpRight className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 ${isExpanded ? "rotate-45" : ""}`} />
                         </button>
 
                         {project.link && (

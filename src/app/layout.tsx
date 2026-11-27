@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dan-jose-portfolio.vercel.app"),
   title: "Dan Abraham Jose | AI/ML Engineer",
   description: "Portfolio of Dan Abraham Jose, a BTech student specializing in Artificial Intelligence and Machine Learning, building intelligent technology solutions.",
   keywords: ["Dan Abraham Jose", "AI Engineer", "Machine Learning", "Artificial Intelligence", "Portfolio", "Next.js", "Full Stack", "Developer", "Software Engineer"],
@@ -41,7 +42,7 @@ const jsonLd = {
   jobTitle: "AI/ML Engineer",
   url: "https://dan-jose-portfolio.vercel.app/",
   sameAs: [
-    "https://github.com/yourgithub", // Note: Replace with actual GitHub URL
+    "https://github.com/dan-jose2006",
     "https://www.linkedin.com/in/dan-jose-4997b5315"
   ],
   knowsAbout: ["Artificial Intelligence", "Machine Learning", "Web Development", "React", "Next.js", "Full Stack Development"]

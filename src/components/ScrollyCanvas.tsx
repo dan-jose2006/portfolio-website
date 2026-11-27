@@ -52,7 +52,7 @@ export default function ScrollyCanvas() {
       lastDrawnIndex.current = frameIndex;
 
       const canvas = canvasRef.current;
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: false });
       if (!ctx) return;
 
       const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
@@ -99,22 +99,49 @@ export default function ScrollyCanvas() {
     []
   );
 
-  // Preload all frames
+  // Preload all frames with bounded concurrency to avoid main-thread decode jank
   useEffect(() => {
     let isMounted = true;
     const loadedImages: HTMLImageElement[] = new Array(FRAME_COUNT);
-
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      const img = new Image();
-      img.src = getFramePath(i);
-      img.onload = () => {
-        if (!isMounted) return;
-        setImagesLoaded((prev) => prev + 1);
-      };
-      loadedImages[i] = img;
-    }
-
     imagesRef.current = loadedImages;
+
+    const loadFrame = (index: number) =>
+      new Promise<void>((resolve) => {
+        if (!isMounted) {
+          resolve();
+          return;
+        }
+        const img = new Image();
+        img.decoding = "async";
+        const handleSettled = () => {
+          if (isMounted) {
+            setImagesLoaded((prev) => prev + 1);
+          }
+          resolve();
+        };
+        img.onload = handleSettled;
+        img.onerror = handleSettled;
+        img.src = getFramePath(index);
+        loadedImages[index] = img;
+      });
+
+    let nextIndex = 1;
+    const CONCURRENCY = 8;
+
+    const runWorker = async () => {
+      while (isMounted && nextIndex < FRAME_COUNT) {
+        const idx = nextIndex++;
+        await loadFrame(idx);
+      }
+    };
+
+    // Load frame 0 immediately for instant first paint, then stream remaining frames
+    loadFrame(0).then(() => {
+      if (!isMounted) return;
+      for (let w = 0; w < CONCURRENCY; w++) {
+        void runWorker();
+      }
+    });
 
     return () => {
       isMounted = false;
@@ -163,12 +190,17 @@ export default function ScrollyCanvas() {
     window.addEventListener("resize", handleResize);
     handleResize();
 
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      if (requestRef.current !== null) {
+        cancelAnimationFrame(requestRef.current);
+      }
+    };
   }, [drawFrame, currentIndex]);
 
   return (
     <div ref={containerRef} className="relative h-[300vh] w-full bg-[#121212]">
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center will-change-transform">
         <AnimatePresence>
           {imagesLoaded < FRAME_COUNT && (
             <motion.div

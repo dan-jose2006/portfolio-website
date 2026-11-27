@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Trophy } from "lucide-react";
 import { usePerformance } from "@/context/PerformanceContext";
+import TechText from "./TechText";
 
 interface AchievementsProps {
   onShowCertificate: (type: 'unlox-hackathon' | 'yesummit-2025' | 'yesummit-2026' | 'promptwars') => void;
@@ -29,10 +30,38 @@ export default function Achievements({ onShowCertificate }: AchievementsProps) {
               Certifications & Achievements
             </h3>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
-            Recognized for innovation and excellence.
+          <div className="hidden sm:block">
+            <TechText
+              text="Achievements"
+              fontWeight={700}
+              fontSize={64}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              color="#ffffff"
+              accentColor="#ffffff"
+              letterSpacing={-0.03}
+              reach={200}
+              strokeWidth={1.5}
+              speed={1}
+              lineStyle="dashed"
+              selection
+              labels
+              draggable
+              sweep
+              align="left"
+            />
+          </div>
+          <h2 className="sm:hidden text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
+            Achievements
           </h2>
+
+          <p className="text-white/60 text-base mt-2">
+            Recognized for innovation and excellence in hackathons and summits.
+          </p>
         </motion.div>
+
 
         <motion.div
           initial={{ opacity: 0, y: 50 }}

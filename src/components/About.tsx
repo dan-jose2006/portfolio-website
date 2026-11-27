@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { BrainCircuit, Sparkles, Rocket } from "lucide-react";
+import TechText from "./TechText";
 
 export default function About() {
   const cards = [
@@ -39,13 +40,38 @@ export default function About() {
           className="lg:w-1/3 flex flex-col items-start"
         >
           <div className="w-20 h-1 bg-gradient-to-r from-emerald-400 to-blue-500 mb-8 rounded-full" />
-          <h3 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight mb-6">
+          <div className="hidden sm:block w-full mb-4">
+            <TechText
+              text="Architecting Intelligence"
+              fontWeight={700}
+              fontSize={56}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              color="#ffffff"
+              accentColor="#ffffff"
+              letterSpacing={-0.03}
+              reach={200}
+              strokeWidth={1.5}
+              speed={1}
+              lineStyle="dashed"
+              selection
+              labels
+              draggable
+              sweep
+              align="left"
+            />
+          </div>
+          <h3 className="sm:hidden text-4xl font-bold text-white tracking-tight leading-tight mb-6">
             Architecting <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-400">Intelligence.</span>
           </h3>
+
           <p className="text-white/50 text-lg leading-relaxed">
             Bridging the gap between complex machine learning algorithms and seamless, intuitive human experiences.
           </p>
+
         </motion.div>
 
         {/* Right Side: Narrative Cards */}

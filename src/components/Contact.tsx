@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Mail, ArrowUpRight } from "lucide-react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { usePerformance } from "@/context/PerformanceContext";
+import TechText from "./TechText";
 
 const CONTACT_LINKS = [
   {
@@ -33,16 +34,35 @@ const CONTACT_LINKS = [
 export default function Contact() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { tier } = usePerformance();
   const isLowEnd = tier === "low";
 
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    };
+  }, []);
+
+  const scheduleStatusReset = () => {
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = setTimeout(() => setStatus("idle"), 5000);
+  };
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      setStatus("error");
+      scheduleStatusReset();
+      return;
+    }
+
     setStatus("loading");
     
     const form = event.currentTarget;
     const formData = new FormData(form);
-    formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "");
+    formData.append("access_key", accessKey);
 
     const object = Object.fromEntries(formData.entries());
     const json = JSON.stringify(object);
@@ -57,19 +77,18 @@ export default function Contact() {
         body: json,
       });
       const data = await res.json();
-      console.log("[Web3Forms Debug]", data);
       
       if (data.success) {
         setStatus("success");
         form.reset();
-        setTimeout(() => setStatus("idle"), 5000);
+        scheduleStatusReset();
       } else {
-        console.error("[Web3Forms Error]", data.message);
         setStatus("error");
+        scheduleStatusReset();
       }
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 5000);
+      scheduleStatusReset();
     }
   };
 
@@ -84,11 +103,36 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           className="md:w-1/2"
         >
-          <div className="mb-8 sm:mb-12">
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-4 sm:mb-6 tracking-tight">
+          <div className="mb-6 sm:mb-8">
+            <div className="hidden sm:block">
+              <TechText
+                text="Let's Connect"
+                fontWeight={700}
+                fontSize={68}
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={15}
+                color="#ffffff"
+                accentColor="#ffffff"
+                letterSpacing={-0.03}
+                reach={200}
+                strokeWidth={1.5}
+                speed={1}
+                lineStyle="dashed"
+                selection
+                labels
+                draggable
+                sweep
+                align="left"
+              />
+            </div>
+            <h2 className="sm:hidden text-4xl font-bold text-white leading-tight mb-4 tracking-tight">
               Let&apos;s build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">intelligent.</span>
             </h2>
           </div>
+
+
           <p className="text-base sm:text-lg md:text-xl text-white/70 mb-6 sm:mb-8 max-w-lg font-light">
             I&apos;m currently looking for new opportunities and collaborations. Fill out the form and I&apos;ll get back to you shortly.
           </p>
@@ -121,7 +165,7 @@ export default function Contact() {
               disabled={status === "loading" || status === "success"}
               whileHover={isLowEnd || status === "loading" || status === "success" ? {} : { scale: 1.02 }}
               whileTap={status === "loading" || status === "success" ? {} : { scale: 0.98 }}
-              className={`w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 sm:px-10 sm:py-4 font-bold text-white rounded-xl uppercase tracking-widest text-xs sm:text-sm mt-2 transition-all ${
+              className={`w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 sm:px-10 sm:py-4 font-bold text-white rounded-xl uppercase tracking-widest text-xs sm:text-sm mt-2 transition-all cursor-pointer disabled:cursor-not-allowed ${
                 status === "success" 
                   ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/50' 
                   : isLowEnd 
@@ -201,7 +245,7 @@ export default function Contact() {
       </div>
 
       <div className="mt-16 md:mt-32 pt-8 border-t border-white/10 flex flex-col items-center justify-center text-center">
-        <p className="text-white/40 text-sm tracking-wide">
+        <p className="text-white/40 text-sm tracking-wide" suppressHydrationWarning>
           &copy; {new Date().getFullYear()} Dan Abraham Jose. All rights reserved.
         </p>
       </div>

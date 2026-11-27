@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { usePerformance } from "@/context/PerformanceContext";
 import { useEffect, useState } from "react";
+import TechText from "./TechText";
 
 const timelineData = [
   {
@@ -85,9 +86,34 @@ export default function Education() {
           <h3 className="text-sm font-medium text-emerald-400 uppercase tracking-widest mb-4">
             Academic Journey
           </h3>
-          <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-            My Education Timeline.
+          <div className="hidden sm:block">
+            <TechText
+              text="Education Timeline"
+              fontWeight={700}
+              fontSize={68}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              color="#ffffff"
+              accentColor="#ffffff"
+              letterSpacing={-0.03}
+              reach={200}
+              strokeWidth={1.5}
+              speed={1}
+              lineStyle="dashed"
+              selection
+              labels
+              draggable
+              sweep
+              align="center"
+            />
+          </div>
+          <h2 className="sm:hidden text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+            Education Timeline
           </h2>
+
+
         </motion.div>
 
         <div className="relative ml-4 md:ml-8 py-8">

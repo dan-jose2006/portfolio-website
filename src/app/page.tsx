@@ -96,23 +96,19 @@ export default function Home() {
             <div className="p-12 text-center bg-white/5 rounded-xl border border-white/10">
               <p className="text-white text-lg font-medium mb-2">Certificate Image Not Found</p>
               <p className="text-white/60">
-                {activeCert === 'lnt'
-                  ? "Please place your certificate image in the `public` folder and name it <b>certificate.png</b> to see it here."
-                  : activeCert === 'christ'
-                  ? "Please place your Christ University certificate image in the `public` folder and name it <b>christ-certificate.jpeg</b> to see it here."
-                  : activeCert === 'yesummit-2025'
-                  ? "Please place your YESummit 2025 certificate image in the `public` folder and name it <b>yesummit-2025-v2.jpeg</b> to see it here."
-                  : activeCert === 'unlox-hackathon'
-                  ? "Please place your Unlox Hackathon image in the `public` folder and name it <b>unlox-hackathon.jpeg</b> to see it here."
-                  : activeCert === 'promptwars'
-                  ? "Please place your PromptWars certificate image in the `public` folder and name it <b>promptwars-certificate.png</b> to see it here."
-                  : activeCert === 'aws-cloud'
-                  ? "Please place your AWS Academy certificate image in the `public` folder and name it <b>aws-cloud-certificate.png</b> to see it here."
-                  : activeCert === 'lnt-frontend'
-                  ? "Please place your L&T Front End certificate image in the `public` folder and name it <b>lnt-frontend-certificate.png</b> to see it here."
-                  : activeCert === 'infosys-se'
-                  ? "Please place your Infosys Springboard certificate image in the `public` folder and name it <b>infosys-se-certificate.png</b> to see it here."
-                  : "Please place your YESummit 2026 certificate image in the `public` folder and name it <b>yesummit-2026-v2.jpeg</b> to see it here."}
+                Please place your certificate image in the <code className="text-white/80">public</code> folder and name it{" "}
+                <strong className="text-white">
+                  {activeCert === 'lnt' ? "certificate.png" :
+                   activeCert === 'christ' ? "christ-certificate.jpeg" :
+                   activeCert === 'yesummit-2025' ? "yesummit-2025-v2.jpeg" :
+                   activeCert === 'unlox-hackathon' ? "unlox-hackathon.jpeg" :
+                   activeCert === 'promptwars' ? "promptwars-certificate.png" :
+                   activeCert === 'aws-cloud' ? "aws-cloud-certificate.png" :
+                   activeCert === 'lnt-frontend' ? "lnt-frontend-certificate.png" :
+                   activeCert === 'infosys-se' ? "infosys-se-certificate.png" :
+                   "yesummit-2026-v2.jpeg"}
+                </strong>{" "}
+                to see it here.
               </p>
             </div>
           )}

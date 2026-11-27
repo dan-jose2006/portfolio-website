@@ -16,15 +16,24 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
   const isLowEnd = tier === "low";
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
+    if (!isOpen) {
+      document.body.style.overflow = "";
+      return;
     }
-    return () => {
-      document.body.style.overflow = "unset";
+
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
     };
-  }, [isOpen]);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   // 3D Tilt Effect tracking
   const x = useMotionValue(0);
@@ -58,7 +67,12 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-12" style={isLowEnd ? {} : { perspective: "2000px" }}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-12"
+          style={isLowEnd ? {} : { perspective: "2000px" }}
+        >
           <motion.div
             initial={{ opacity: 0, backdropFilter: "blur(0px)", backgroundColor: "rgba(0,0,0,0)" }}
             animate={{ opacity: 1, backdropFilter: isLowEnd ? "none" : "blur(20px)", backgroundColor: isLowEnd ? "rgba(0,0,0,0.9)" : "rgba(0,0,0,0.6)" }}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { usePerformance } from "@/context/PerformanceContext";
+import TechText from "./TechText";
 
 const SKILLS = [
   { category: "Languages", items: ["Python", "TypeScript", "C++", "SQL"] },
@@ -26,10 +27,35 @@ export default function Skills() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-16"
         >
-          <h3 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
+          <div className="hidden sm:block">
+            <TechText
+              text="Technical Arsenal"
+              fontWeight={700}
+              fontSize={68}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              color="#ffffff"
+              accentColor="#ffffff"
+              letterSpacing={-0.03}
+              reach={200}
+              strokeWidth={1.5}
+              speed={1}
+              lineStyle="dashed"
+              selection
+              labels
+              draggable
+              sweep
+              align="left"
+            />
+          </div>
+          <h3 className="sm:hidden text-4xl sm:text-5xl font-bold text-white tracking-tight">
             Technical Arsenal
           </h3>
+
         </motion.div>
+
 
         <div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 relative"

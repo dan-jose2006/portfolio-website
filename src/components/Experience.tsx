@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { usePerformance } from "@/context/PerformanceContext";
+import TechText from "./TechText";
 
 interface ExperienceProps {
   onShowCertificate: (type: 'lnt' | 'christ') => void;
@@ -26,10 +27,38 @@ export default function Experience({ onShowCertificate }: ExperienceProps) {
           <h3 className="text-sm font-medium text-emerald-400 uppercase tracking-widest mb-4">
             Professional Experience
           </h3>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
-            Building enterprise-scale AI solutions.
+          <div className="hidden sm:block">
+            <TechText
+              text="Experience"
+              fontWeight={700}
+              fontSize={64}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              color="#ffffff"
+              accentColor="#ffffff"
+              letterSpacing={-0.03}
+              reach={200}
+              strokeWidth={1.5}
+              speed={1}
+              lineStyle="dashed"
+              selection
+              labels
+              draggable
+              sweep
+              align="left"
+            />
+          </div>
+          <h2 className="sm:hidden text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
+            Experience
           </h2>
+
+          <p className="text-white/60 text-base mt-2">
+            Building enterprise-scale AI solutions.
+          </p>
         </motion.div>
+
 
         <motion.div
           initial={{ opacity: 0, y: 50 }}

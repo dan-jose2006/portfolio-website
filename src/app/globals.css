@@ -12,6 +12,16 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 html,
 body {
   background: var(--background);
@@ -43,5 +53,24 @@ body {
   mask-composite: exclude;
   pointer-events: none;
   animation: rotate-border 5s linear infinite;
+  will-change: transform;
   z-index: 0;
+}
+
+@keyframes flipTopLeaf {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flipBottomLeaf {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
 }

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Award, ExternalLink } from "lucide-react";
 import { usePerformance } from "@/context/PerformanceContext";
+import TechText from "./TechText";
 
 export type CertType = 
   | 'lnt' 
@@ -86,12 +87,37 @@ export default function Certifications({ onShowCertificate }: CertificationsProp
               Professional Certifications
             </h3>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
-            Industry-recognized credentials.
+          <div className="hidden sm:block">
+            <TechText
+              text="Certifications"
+              fontWeight={700}
+              fontSize={68}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              color="#ffffff"
+              accentColor="#ffffff"
+              letterSpacing={-0.03}
+              reach={200}
+              strokeWidth={1.5}
+              speed={1}
+              lineStyle="dashed"
+              selection
+              labels
+              draggable
+              sweep
+              align="left"
+            />
+          </div>
+          <h2 className="sm:hidden text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+            Certifications
           </h2>
+
           <p className="text-white/50 text-lg mt-4 max-w-2xl">
             Certified technical proficiencies across cloud architecture, modern frontend UI/UX engineering, and software development methodologies.
           </p>
+
         </motion.div>
 
         {/* Certifications Grid */}

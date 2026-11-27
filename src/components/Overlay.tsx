@@ -37,6 +37,8 @@ export default function Overlay({ scrollYProgress }: OverlayProps) {
         </p>
       </motion.div>
 
+
+
       {/* Slide 2 */}
       <motion.div
         style={{ opacity: opacity2, y: y2, scale: scale2 }}
